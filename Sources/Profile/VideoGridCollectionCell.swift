@@ -64,7 +64,8 @@ final class VideoGridCollectionCell: UICollectionViewCell {
             gen.appliesPreferredTrackTransform = true
             gen.maximumSize = CGSize(width: 240, height: 360)
             DispatchQueue.global(qos: .utility).async {
-                if let cg = try? gen.copyCGImage(at: CMTime(seconds: 0.5, preferredTimescale: 600), actualTime: nil) {
+                var actualTime = CMTime.zero
+                if let cg = try? gen.copyCGImage(at: CMTime(seconds: 0.5, preferredTimescale: 600), actualTime: &actualTime) {
                     let img = UIImage(cgImage: cg)
                     DispatchQueue.main.async {
                         if self.currentVideoID == item.id {
