@@ -31,6 +31,11 @@ final class VideoCacheManager {
         return cacheDirectory.appendingPathComponent("\(hash).\(ext)")
     }
 
+    func cachedFileURL(for remoteURL: URL) -> URL? {
+        let url = cacheFileURL(for: remoteURL)
+        return fileManager.fileExists(atPath: url.path) ? url : nil
+    }
+
     func cachedData(for remoteURL: URL) -> Data? {
         let key = sha256Hex(remoteURL.absoluteString) as NSString
         if let mem = memoryCache.object(forKey: key) {
