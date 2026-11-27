@@ -53,7 +53,7 @@ final class LocalSQLiteStore {
         );
         """
         queue.sync {
-            sqlite3_exec(db, sql, nil, nil, nil)
+            _ = sqlite3_exec(db, sql, nil, nil, nil)
         }
     }
 
